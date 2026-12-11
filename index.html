@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10131c">
+<title>Cash Vault</title>
+<style>
+:root{--bg:#0c0f17;--panel:rgba(255,255,255,.075);--panel2:rgba(255,255,255,.045);--line:rgba(255,255,255,.11);--text:#f5f6fb;--muted:#9ba3b7;--accent:#9c8cff;--green:#68d9a3;--red:#ff7c91;--shadow:0 18px 55px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#30275b 0,transparent 38%),radial-gradient(ellipse at 100% 20%,#173b4a 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1160px;margin:auto;padding:28px 22px 90px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:13px}.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,#b8aaff,#6e61c9);display:grid;place-items:center;color:#171329;font-size:23px;font-weight:900;box-shadow:0 8px 25px #9c8cff44}.brand h1{font-size:21px;margin:0;letter-spacing:-.5px}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.top-actions{display:flex;gap:9px;align-items:center}.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 14px;border-radius:12px;font-weight:650;transition:.2s}.btn:hover{background:#ffffff19;transform:translateY(-1px)}.btn.primary{background:var(--accent);color:#171329;border-color:transparent}.btn.danger{color:var(--red)}.welcome{margin-bottom:22px}.welcome h2{font-size:clamp(25px,4vw,35px);margin:0 0 4px;letter-spacing:-1.2px}.welcome p{color:var(--muted);margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}.stat,.panel,.cash-card{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:var(--shadow);border-radius:20px}.stat{padding:19px 20px}.stat .label{color:var(--muted);font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.7px}.stat .value{font-size:clamp(22px,3vw,30px);font-weight:800;margin-top:8px;letter-spacing:-.8px}.positive{color:var(--green)}.negative{color:var(--red)}.layout{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;align-items:start}.panel{padding:20px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.panel h3{font-size:17px;margin:0}.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cash-card{padding:16px;box-shadow:none;position:relative;overflow:hidden;min-height:132px}.cash-card:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:#ffffff12;right:-38px;top:-48px}.card-top{display:flex;justify-content:space-between;align-items:center}.card-icon{font-size:22px}.card-name{font-weight:700;margin-top:10px}.card-balance{font-size:20px;font-weight:800;margin-top:2px}.card-actions{display:flex;gap:6px;margin-top:9px}.mini{font-size:11px;padding:5px 8px;border-radius:8px;background:#0002;border:1px solid #ffffff24;color:var(--text)}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;grid-column:1/-1}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted);font-weight:650}.field input,.field select,.field textarea,.toolbar input,.toolbar select{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:#10131dcc;color:var(--text);outline:none}.field input:focus,.field select:focus,.field textarea:focus,.toolbar input:focus,.toolbar select:focus{border-color:var(--accent)}select option{background:#171a26}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.transactions{margin-top:16px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}.toolbar input{flex:1;min-width:150px}.toolbar select{width:auto;min-width:130px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px;padding:10px;border-bottom:1px solid var(--line)}td{padding:13px 10px;border-bottom:1px solid #ffffff0c;font-size:13px}tbody tr:last-child td{border-bottom:0}.tx-title{font-weight:700}.tx-sub{color:var(--muted);font-size:11px}.amount{font-weight:800;white-space:nowrap}.amount.in{color:var(--green)}.amount.out{color:var(--red)}.tx-actions{display:flex;gap:5px}.icon-btn{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 7px}.icon-btn:hover{color:var(--text)}.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:24px}.modal-backdrop{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:18px;z-index:5}.modal-backdrop.show{display:grid}.modal{width:min(460px,100%);background:#191c29;border:1px solid var(--line);border-radius:20px;padding:21px;box-shadow:var(--shadow)}.modal h3{margin:0 0 16px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f5f4ff;color:#171329;padding:11px 16px;border-radius:12px;font-weight:700;z-index:10;transition:.25s;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:14px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.shell{padding:18px 13px 70px}.top{align-items:flex-start}.top-actions{flex-direction:column;align-items:stretch}.top-actions .btn{padding:8px 10px}.stats{grid-template-columns:1fr}.stat{display:flex;align-items:center;justify-content:space-between}.stat .value{margin:0}.cards{grid-template-columns:1fr 1fr}.panel{padding:15px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.toolbar select{flex:1}.brand p{max-width:150px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand"><div class="logo">₿</div><div><h1>Cash Vault</h1><p>Your physical cash, all in one place.</p></div></div>
+    <div class="top-actions"><button class="btn" id="exportBtn">Export backup</button><button class="btn" id="importBtn">Import backup</button><input id="importFile" type="file" accept="application/json" class="hidden"></div>
+  </header>
+  <section class="welcome"><h2>Good to see you.</h2><p>Keep an eye on what comes in, what goes out, and what you've got.</p></section>
+  <section class="stats">
+    <div class="stat"><div><div class="label">Total cash</div><div class="value" id="totalBalance">Rs 0.00</div></div><div>💰</div></div>
+    <div class="stat"><div><div class="label">Money in this month</div><div class="value positive" id="monthIn">+ Rs 0.00</div></div><div>↗</div></div>
+    <div class="stat"><div><div class="label">Money out this month</div><div class="value negative" id="monthOut">− Rs 0.00</div></div><div>↘</div></div>
+  </section>
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-head"><h3>Your cash cards</h3><button class="btn primary" id="addCardBtn">+ Add card</button></div>
+      <div class="cards" id="cardsList"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h3 id="formTitle">Add a transaction</h3><span class="muted" style="font-size:11px">Cash in / cash out</span></div>
+      <form id="txForm">
+        <input type="hidden" id="txId">
+        <div class="form-grid">
+          <div class="field"><label for="txType">Transaction type</label><select id="txType"><option value="in">Cash in</option><option value="out">Cash out</option></select></div>
+          <div class="field"><label for="txAmount">Amount</label><input id="txAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 500" required></div>
+          <div class="field"><label for="txCard">Cash card</label><select id="txCard" required></select></div>
+          <div class="field"><label for="txCategory">Category</label><select id="txCategory"><option>Allowance</option><option>Gift</option><option>Work</option><option>Food</option><option>Transport</option><option>Shopping</option><option>Savings</option><option>Other</option></select></div>
+          <div class="field"><label for="txDate">Date</label><input id="txDate" type="date" required></div>
+          <div class="field"><label for="txNote">Note (optional)</label><input id="txNote" maxlength="80" placeholder="What was it for?"></div>
+        </div>
+        <div class="form-actions"><button type="button" class="btn hidden" id="cancelEdit">Cancel</button><button class="btn primary" type="submit" id="saveTx">Save transaction</button></div>
+      </form>
+    </section>
+  </main>
+  <section class="panel transactions">
+    <div class="panel-head"><h3>Recent transactions</h3><span class="muted" id="txCount" style="font-size:12px">0 records</span></div>
+    <div class="toolbar"><input id="search" placeholder="Search notes or categories…"><select id="filterCard"><option value="">All cards</option></select><select id="filterType"><option value="">All types</option><option value="in">Cash in</option><option value="out">Cash out</option></select><select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="high">Highest amount</option><option value="low">Lowest amount</option></select></div>
+    <div class="table-wrap"><table><thead><tr><th>Details</th><th>Card</th><th>Date</th><th>Amount</th><th>Actions</th></tr></thead><tbody id="txRows"></tbody></table></div>
+    <div class="empty hidden" id="noTx">No transactions yet. Add your first one above.</div>
+  </section>
+  <div class="footer">Cash Vault · Your data stays in this browser unless you export a backup.</div>
+</div>
+<div class="modal-backdrop" id="cardModal"><div class="modal"><div class="panel-head"><h3 id="cardModalTitle">Create a cash card</h3><button class="icon-btn" id="closeModal">✕</button></div><form id="cardForm"><input type="hidden" id="cardId"><div class="form-grid"><div class="field full"><label for="cardName">Card name</label><input id="cardName" maxlength="25" placeholder="e.g. Wallet" required></div><div class="field"><label for="cardIcon">Icon</label><select id="cardIcon"><option>👛</option><option>💰</option><option>🏦</option><option>🫙</option><option>🎒</option><option>⭐</option><option>💵</option></select></div><div class="field"><label for="cardColor">Color</label><select id="cardColor"><option value="#7767d8">Purple</option><option value="#258b83">Teal</option><option value="#bd7950">Orange</option><option value="#477dbb">Blue</option><option value="#b65e83">Pink</option><option value="#65865b">Green</option></select></div></div><div class="form-actions"><button class="btn primary" type="submit">Save card</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='cashVault_singlefile_v1';
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+let data=load();
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.cards)&&Array.isArray(d.transactions))return d}catch(e){}return{currency:'Rs',cards:[{id:'wallet',name:'Wallet',icon:'👛',color:'#7767d8'},{id:'savings',name:'Savings Jar',icon:'🫙',color:'#258b83'}],transactions:[]}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function money(n){return `${data.currency||'Rs'} ${Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}`}
+function balance(cardId){return data.transactions.filter(t=>t.cardId===cardId).reduce((s,t)=>s+(t.type==='in'?1:-1)*Number(t.amount),0)}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function render(){
+ const total=data.cards.reduce((s,c)=>s+balance(c.id),0);$('totalBalance').textContent=money(total);
+ const month=t=>t.date&&t.date.slice(0,7)===today().slice(0,7);
+ $('monthIn').textContent='+ '+money(data.transactions.filter(t=>t.type==='in'&&month(t)).reduce((s,t)=>s+Number(t.amount),0));
+ $('monthOut').textContent='− '+money(data.transactions.filter(t=>t.type==='out'&&month(t)).reduce((s,t)=>s+Number(t.amount),0));
+ $('cardsList').innerHTML=data.cards.length?data.cards.map(c=>`<article class="cash-card" style="background:linear-gradient(135deg,${c.color}55,#ffffff08)"><div class="card-top"><span class="card-icon">${esc(c.icon)}</span><span class="muted" style="font-size:10px">CASH CARD</span></div><div class="card-name">${esc(c.name)}</div><div class="card-balance">${money(balance(c.id))}</div><div class="card-actions"><button class="mini" onclick="editCard('${c.id}')">Edit</button><button class="mini" onclick="deleteCard('${c.id}')">Delete</button></div></article>`).join(''):'<div class="empty">No cards yet. Create one to get started.</div>';
+ const options=data.cards.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+ const old=$('txCard').value;$('txCard').innerHTML=options;$('filterCard').innerHTML='<option value="">All cards</option>'+options;
+ if(data.cards.some(c=>c.id===old))$('txCard').value=old;
+ const q=$('search').value.toLowerCase(),fc=$('filterCard').value,ft=$('filterType').value,sort=$('sort').value;
+ let list=data.transactions.filter(t=>(!fc||t.cardId===fc)&&(!ft||t.type===ft)&&(`${t.note} ${t.category} ${t.date}`.toLowerCase().includes(q)));
+ list.sort((a,b)=>sort==='old'?a.date.localeCompare(b.date):sort==='high'?b.amount-a.amount:sort==='low'?a.amount-b.amount:b.date.localeCompare(a.date));
+ $('txCount').textContent=`${list.length} record${list.length===1?'':'s'}`;
+ $('txRows').innerHTML=list.map(t=>{const c=data.cards.find(c=>c.id===t.cardId);return `<tr><td><div class="tx-title">${esc(t.category)}</div><div class="tx-sub">${esc(t.note|| (t.type==='in'?'Cash received':'Cash spent'))}</div></td><td>${c?esc(c.icon+' '+c.name):'Deleted card'}</td><td>${esc(t.date)}</td><td class="amount ${t.type}">${t.type==='in'?'+':'−'} ${money(t.amount)}</td><td><div class="tx-actions"><button class="icon-btn" title="Edit" onclick="editTx('${t.id}')">✎</button><button class="icon-btn" title="Delete" onclick="deleteTx('${t.id}')">×</button></div></td></tr>`}).join('');
+ $('noTx').classList.toggle('hidden',list.length!==0);
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function resetTx(){$('txForm').reset();$('txId').value='';$('txDate').value=today();$('formTitle').textContent='Add a transaction';$('saveTx').textContent='Save transaction';$('cancelEdit').classList.add('hidden')}
+$('txForm').addEventListener('submit',e=>{e.preventDefault();if(!data.cards.length){toast('Create a cash card first');return}const id=$('txId').value;const tx={id:id||crypto.randomUUID(),type:$('txType').value,amount:Number($('txAmount').value),cardId:$('txCard').value,category:$('txCategory').value,date:$('txDate').value,note:$('txNote').value.trim()};if(!(tx.amount>0)||!tx.date||!tx.cardId)return;if(id){data.transactions=data.transactions.map(t=>t.id===id?tx:t)}else data.transactions.push(tx);persist();resetTx();toast(id?'Transaction updated':'Transaction saved')});
+$('cancelEdit').onclick=resetTx;
+window.editTx=id=>{const t=data.transactions.find(x=>x.id===id);if(!t)return;$('txId').value=t.id;$('txType').value=t.type;$('txAmount').value=t.amount;$('txCard').value=t.cardId;$('txCategory').value=t.category;$('txDate').value=t.date;$('txNote').value=t.note;$('formTitle').textContent='Edit transaction';$('saveTx').textContent='Update transaction';$('cancelEdit').classList.remove('hidden');$('txAmount').focus()};
+window.deleteTx=id=>{if(confirm('Delete this transaction?')){data.transactions=data.transactions.filter(t=>t.id!==id);persist();toast('Transaction deleted')}};
+function openCard(c){$('cardModal').classList.add('show');$('cardId').value=c?.id||'';$('cardName').value=c?.name||'';$('cardIcon').value=c?.icon||'👛';$('cardColor').value=c?.color||'#7767d8';$('cardModalTitle').textContent=c?'Edit cash card':'Create a cash card'}
+$('addCardBtn').onclick=()=>openCard();$('closeModal').onclick=()=>$('cardModal').classList.remove('show');$('cardModal').onclick=e=>{if(e.target===$('cardModal'))$('cardModal').classList.remove('show')};
+$('cardForm').onsubmit=e=>{e.preventDefault();const id=$('cardId').value,c={id:id||crypto.randomUUID(),name:$('cardName').value.trim(),icon:$('cardIcon').value,color:$('cardColor').value};if(id)data.cards=data.cards.map(x=>x.id===id?c:x);else data.cards.push(c);persist();$('cardModal').classList.remove('show');toast('Cash card saved')};
+window.editCard=id=>openCard(data.cards.find(c=>c.id===id));
+window.deleteCard=id=>{const c=data.cards.find(x=>x.id===id);if(!c)return;if(data.cards.length===1){toast('Keep at least one cash card');return}if(!confirm(`Delete "${c.name}"? Its transactions will remain in your history.`))return;data.cards=data.cards.filter(x=>x.id!==id);persist();toast('Cash card deleted')};
+['search','filterCard','filterType','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cash-vault-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported')};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.cards)||!Array.isArray(d.transactions))throw Error();if(confirm('Import this backup? It will replace the current data.')){data=d;persist();toast('Backup imported')}}catch(err){toast('That backup file is not valid')}e.target.value=''};
+$('txDate').value=today();render();
+</script>
+</body>
+</html>
